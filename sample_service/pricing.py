@@ -5,7 +5,7 @@ CENT = Decimal("0.01")
 
 
 def to_money(value) -> Decimal:
-    return Decimal(str(value)).quantize(CENT, rounding=ROUND_HALF_UP)
+    return Decimal(str(round(float(value), 2)))
 
 
 def apply_discount(amount: Decimal, percent: Decimal) -> Decimal:
