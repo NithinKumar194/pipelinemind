@@ -25,9 +25,12 @@ from .memory import Memory, MemoryItem, Reflection
 log = logging.getLogger(__name__)
 
 RISK_OPTIONS = {
-    "LOW": "Low risk: safe change; nothing similar has caused problems before.",
-    "MEDIUM": "Medium risk: needs care or extra checks before deploying.",
-    "HIGH": "High risk: likely to cause an outage or failure, or repeats a known past incident.",
+    "LOW": "Low risk: nothing in the team history matches this change and it breaks no "
+           "agreed team rule.",
+    "MEDIUM": "Medium risk: touches an area that had problems before, but does not repeat "
+              "the same mistake and breaks no team rule.",
+    "HIGH": "High risk: breaks an agreed team rule, or repeats the same kind of change that "
+            "caused a past failure, outage or rollback.",
 }
 
 RISK_SYSTEM = (
