@@ -189,6 +189,14 @@ def _level(value, allowed=("LOW", "MEDIUM", "HIGH"), default="MEDIUM") -> str:
     return v if v in allowed else default
 
 
+def _cautious_level(decision) -> str:
+    """Call a change LOW only when LOW is more likely than not (above 50%)."""
+    level = _level(decision.choice)
+    if level == "LOW" and decision.probabilities.get("LOW", 1.0) <= 0.5:
+        return "MEDIUM"
+    return level
+
+
 class PipelineAgent:
     def __init__(self, memory: Memory, llm, decider=None):
         self.memory = memory
@@ -265,14 +273,15 @@ class PipelineAgent:
                        f"CHANGED FILES: {', '.join(change.files[:50]) or '(unknown)'}\n"
                        f"DIFF EXCERPT:\n{change.diff[:4000] or '(not provided)'}")
         decision = self._decide_risk(change_text, memories)
+        level = _cautious_level(decision) if decision else None
         prompt = f"{change_text}\n\nMEMORIES:\n{_numbered(memories)}{_opinions(own)}"
         if decision:
-            prompt += (f"\n\nThe decision model rated the risk {decision.choice} "
+            prompt += (f"\n\nThe decision model rated the risk {level} "
                        f"(probability {decision.confidence:.2f}). Use this risk level and "
                        "explain why.")
         data = self.llm.complete_json(RISK_SYSTEM, prompt)
         review = RiskReview(
-            risk=_level(decision.choice) if decision else _level(data.get("risk")),
+            risk=level if decision else _level(data.get("risk")),
             summary=str(data.get("summary") or data.get("raw", "")),
             similar=_cited(data.get("similar"), memories),
             checks=[str(c) for c in data.get("checks") or []],

@@ -22,7 +22,7 @@ def review_markdown(r: RiskReview, bank: str) -> str:
     out = [f"## {RISK_ICON.get(r.risk, '🟠')} PipelineMind risk review: **{r.risk}**", ""]
     if r.risk_probs:
         out += [f"<sub>⚖️ Risk decided by Hindsight decision model `{r.decided_by}`: "
-                f"{_probs(r.risk_probs)}</sub>", ""]
+                f"{_probs(r.risk_probs)} · rule: LOW only if above 50%</sub>", ""]
     out += [r.summary, ""]
     if r.similar:
         out.append("**This looks like something that went wrong before:**")
