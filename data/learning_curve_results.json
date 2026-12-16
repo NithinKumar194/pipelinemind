@@ -1,0 +1,631 @@
+{
+ "repos": [
+  "BurntSushi/ripgrep",
+  "NancyFx/Nancy",
+  "SwiftyJSON/SwiftyJSON",
+  "bcit-ci/CodeIgniter"
+ ],
+ "bank": "pipelinemind-curve-20261216-220610",
+ "summary": {
+  "failures": 40,
+  "repeats": 24,
+  "with_memory": {
+   "repeats_recognised": 24,
+   "repeat_recall": 1.0,
+   "false_seen_before": 10,
+   "precision": 0.706,
+   "accuracy": 0.75,
+   "repeat_recall_first_half": 1.0,
+   "repeat_recall_second_half": 1.0
+  },
+  "without_memory": {
+   "repeats_recognised": 0,
+   "repeat_recall": 0.0,
+   "accuracy": 0.4
+  }
+ },
+ "curve": [
+  {
+   "step": 1,
+   "repeats_so_far": 0,
+   "recognised_with_memory": 0.0,
+   "recognised_without_memory": 0.0
+  },
+  {
+   "step": 2,
+   "repeats_so_far": 0,
+   "recognised_with_memory": 0.0,
+   "recognised_without_memory": 0.0
+  },
+  {
+   "step": 3,
+   "repeats_so_far": 1,
+   "recognised_with_memory": 1.0,
+   "recognised_without_memory": 0.0
+  },
+  {
+   "step": 4,
+   "repeats_so_far": 1,
+   "recognised_with_memory": 1.0,
+   "recognised_without_memory": 0.0
+  },
+  {
+   "step": 5,
+   "repeats_so_far": 1,
+   "recognised_with_memory": 1.0,
+   "recognised_without_memory": 0.0
+  },
+  {
+   "step": 6,
+   "repeats_so_far": 2,
+   "recognised_with_memory": 1.0,
+   "recognised_without_memory": 0.0
+  },
+  {
+   "step": 7,
+   "repeats_so_far": 3,
+   "recognised_with_memory": 1.0,
+   "recognised_without_memory": 0.0
+  },
+  {
+   "step": 8,
+   "repeats_so_far": 4,
+   "recognised_with_memory": 1.0,
+   "recognised_without_memory": 0.0
+  },
+  {
+   "step": 9,
+   "repeats_so_far": 5,
+   "recognised_with_memory": 1.0,
+   "recognised_without_memory": 0.0
+  },
+  {
+   "step": 10,
+   "repeats_so_far": 6,
+   "recognised_with_memory": 1.0,
+   "recognised_without_memory": 0.0
+  },
+  {
+   "step": 11,
+   "repeats_so_far": 6,
+   "recognised_with_memory": 1.0,
+   "recognised_without_memory": 0.0
+  },
+  {
+   "step": 12,
+   "repeats_so_far": 7,
+   "recognised_with_memory": 1.0,
+   "recognised_without_memory": 0.0
+  },
+  {
+   "step": 13,
+   "repeats_so_far": 8,
+   "recognised_with_memory": 1.0,
+   "recognised_without_memory": 0.0
+  },
+  {
+   "step": 14,
+   "repeats_so_far": 9,
+   "recognised_with_memory": 1.0,
+   "recognised_without_memory": 0.0
+  },
+  {
+   "step": 15,
+   "repeats_so_far": 10,
+   "recognised_with_memory": 1.0,
+   "recognised_without_memory": 0.0
+  },
+  {
+   "step": 16,
+   "repeats_so_far": 11,
+   "recognised_with_memory": 1.0,
+   "recognised_without_memory": 0.0
+  },
+  {
+   "step": 17,
+   "repeats_so_far": 11,
+   "recognised_with_memory": 1.0,
+   "recognised_without_memory": 0.0
+  },
+  {
+   "step": 18,
+   "repeats_so_far": 11,
+   "recognised_with_memory": 1.0,
+   "recognised_without_memory": 0.0
+  },
+  {
+   "step": 19,
+   "repeats_so_far": 11,
+   "recognised_with_memory": 1.0,
+   "recognised_without_memory": 0.0
+  },
+  {
+   "step": 20,
+   "repeats_so_far": 11,
+   "recognised_with_memory": 1.0,
+   "recognised_without_memory": 0.0
+  },
+  {
+   "step": 21,
+   "repeats_so_far": 12,
+   "recognised_with_memory": 1.0,
+   "recognised_without_memory": 0.0
+  },
+  {
+   "step": 22,
+   "repeats_so_far": 12,
+   "recognised_with_memory": 1.0,
+   "recognised_without_memory": 0.0
+  },
+  {
+   "step": 23,
+   "repeats_so_far": 13,
+   "recognised_with_memory": 1.0,
+   "recognised_without_memory": 0.0
+  },
+  {
+   "step": 24,
+   "repeats_so_far": 14,
+   "recognised_with_memory": 1.0,
+   "recognised_without_memory": 0.0
+  },
+  {
+   "step": 25,
+   "repeats_so_far": 14,
+   "recognised_with_memory": 1.0,
+   "recognised_without_memory": 0.0
+  },
+  {
+   "step": 26,
+   "repeats_so_far": 15,
+   "recognised_with_memory": 1.0,
+   "recognised_without_memory": 0.0
+  },
+  {
+   "step": 27,
+   "repeats_so_far": 16,
+   "recognised_with_memory": 1.0,
+   "recognised_without_memory": 0.0
+  },
+  {
+   "step": 28,
+   "repeats_so_far": 17,
+   "recognised_with_memory": 1.0,
+   "recognised_without_memory": 0.0
+  },
+  {
+   "step": 29,
+   "repeats_so_far": 17,
+   "recognised_with_memory": 1.0,
+   "recognised_without_memory": 0.0
+  },
+  {
+   "step": 30,
+   "repeats_so_far": 18,
+   "recognised_with_memory": 1.0,
+   "recognised_without_memory": 0.0
+  },
+  {
+   "step": 31,
+   "repeats_so_far": 18,
+   "recognised_with_memory": 1.0,
+   "recognised_without_memory": 0.0
+  },
+  {
+   "step": 32,
+   "repeats_so_far": 19,
+   "recognised_with_memory": 1.0,
+   "recognised_without_memory": 0.0
+  },
+  {
+   "step": 33,
+   "repeats_so_far": 19,
+   "recognised_with_memory": 1.0,
+   "recognised_without_memory": 0.0
+  },
+  {
+   "step": 34,
+   "repeats_so_far": 20,
+   "recognised_with_memory": 1.0,
+   "recognised_without_memory": 0.0
+  },
+  {
+   "step": 35,
+   "repeats_so_far": 21,
+   "recognised_with_memory": 1.0,
+   "recognised_without_memory": 0.0
+  },
+  {
+   "step": 36,
+   "repeats_so_far": 22,
+   "recognised_with_memory": 1.0,
+   "recognised_without_memory": 0.0
+  },
+  {
+   "step": 37,
+   "repeats_so_far": 23,
+   "recognised_with_memory": 1.0,
+   "recognised_without_memory": 0.0
+  },
+  {
+   "step": 38,
+   "repeats_so_far": 23,
+   "recognised_with_memory": 1.0,
+   "recognised_without_memory": 0.0
+  },
+  {
+   "step": 39,
+   "repeats_so_far": 23,
+   "recognised_with_memory": 1.0,
+   "recognised_without_memory": 0.0
+  },
+  {
+   "step": 40,
+   "repeats_so_far": 24,
+   "recognised_with_memory": 1.0,
+   "recognised_without_memory": 0.0
+  }
+ ],
+ "steps": [
+  {
+   "step": 1,
+   "repo": "SwiftyJSON/SwiftyJSON",
+   "build_id": 347096816,
+   "truth_repeat": false,
+   "predicted_seen": false,
+   "memories_recalled": 0,
+   "judge": "empty memory"
+  },
+  {
+   "step": 2,
+   "repo": "SwiftyJSON/SwiftyJSON",
+   "build_id": 364917910,
+   "truth_repeat": false,
+   "predicted_seen": false,
+   "memories_recalled": 3,
+   "judge": "decision model"
+  },
+  {
+   "step": 3,
+   "repo": "SwiftyJSON/SwiftyJSON",
+   "build_id": 364918572,
+   "truth_repeat": true,
+   "predicted_seen": true,
+   "memories_recalled": 5,
+   "judge": "decision model"
+  },
+  {
+   "step": 4,
+   "repo": "NancyFx/Nancy",
+   "build_id": 375658615,
+   "truth_repeat": false,
+   "predicted_seen": true,
+   "memories_recalled": 7,
+   "judge": "decision model"
+  },
+  {
+   "step": 5,
+   "repo": "NancyFx/Nancy",
+   "build_id": 375800180,
+   "truth_repeat": false,
+   "predicted_seen": false,
+   "memories_recalled": 10,
+   "judge": "decision model"
+  },
+  {
+   "step": 6,
+   "repo": "NancyFx/Nancy",
+   "build_id": 377324945,
+   "truth_repeat": true,
+   "predicted_seen": true,
+   "memories_recalled": 15,
+   "judge": "decision model"
+  },
+  {
+   "step": 7,
+   "repo": "NancyFx/Nancy",
+   "build_id": 382556234,
+   "truth_repeat": true,
+   "predicted_seen": true,
+   "memories_recalled": 17,
+   "judge": "decision model"
+  },
+  {
+   "step": 8,
+   "repo": "NancyFx/Nancy",
+   "build_id": 386536177,
+   "truth_repeat": true,
+   "predicted_seen": true,
+   "memories_recalled": 20,
+   "judge": "decision model"
+  },
+  {
+   "step": 9,
+   "repo": "NancyFx/Nancy",
+   "build_id": 405164163,
+   "truth_repeat": true,
+   "predicted_seen": true,
+   "memories_recalled": 22,
+   "judge": "decision model"
+  },
+  {
+   "step": 10,
+   "repo": "NancyFx/Nancy",
+   "build_id": 421691530,
+   "truth_repeat": true,
+   "predicted_seen": true,
+   "memories_recalled": 26,
+   "judge": "decision model"
+  },
+  {
+   "step": 11,
+   "repo": "SwiftyJSON/SwiftyJSON",
+   "build_id": 431807215,
+   "truth_repeat": false,
+   "predicted_seen": false,
+   "memories_recalled": 29,
+   "judge": "decision model"
+  },
+  {
+   "step": 12,
+   "repo": "SwiftyJSON/SwiftyJSON",
+   "build_id": 431807746,
+   "truth_repeat": true,
+   "predicted_seen": true,
+   "memories_recalled": 31,
+   "judge": "decision model"
+  },
+  {
+   "step": 13,
+   "repo": "SwiftyJSON/SwiftyJSON",
+   "build_id": 431812608,
+   "truth_repeat": true,
+   "predicted_seen": true,
+   "memories_recalled": 33,
+   "judge": "decision model"
+  },
+  {
+   "step": 14,
+   "repo": "SwiftyJSON/SwiftyJSON",
+   "build_id": 431817062,
+   "truth_repeat": true,
+   "predicted_seen": true,
+   "memories_recalled": 38,
+   "judge": "decision model"
+  },
+  {
+   "step": 15,
+   "repo": "SwiftyJSON/SwiftyJSON",
+   "build_id": 431821442,
+   "truth_repeat": true,
+   "predicted_seen": true,
+   "memories_recalled": 40,
+   "judge": "decision model"
+  },
+  {
+   "step": 16,
+   "repo": "SwiftyJSON/SwiftyJSON",
+   "build_id": 431826490,
+   "truth_repeat": true,
+   "predicted_seen": true,
+   "memories_recalled": 43,
+   "judge": "decision model"
+  },
+  {
+   "step": 17,
+   "repo": "NancyFx/Nancy",
+   "build_id": 433641108,
+   "truth_repeat": false,
+   "predicted_seen": true,
+   "memories_recalled": 47,
+   "judge": "decision model"
+  },
+  {
+   "step": 18,
+   "repo": "NancyFx/Nancy",
+   "build_id": 461393228,
+   "truth_repeat": false,
+   "predicted_seen": true,
+   "memories_recalled": 48,
+   "judge": "decision model"
+  },
+  {
+   "step": 19,
+   "repo": "bcit-ci/CodeIgniter",
+   "build_id": 476896825,
+   "truth_repeat": false,
+   "predicted_seen": false,
+   "memories_recalled": 50,
+   "judge": "decision model"
+  },
+  {
+   "step": 20,
+   "repo": "bcit-ci/CodeIgniter",
+   "build_id": 496514022,
+   "truth_repeat": false,
+   "predicted_seen": true,
+   "memories_recalled": 54,
+   "judge": "decision model"
+  },
+  {
+   "step": 21,
+   "repo": "bcit-ci/CodeIgniter",
+   "build_id": 496530269,
+   "truth_repeat": true,
+   "predicted_seen": true,
+   "memories_recalled": 60,
+   "judge": "decision model"
+  },
+  {
+   "step": 22,
+   "repo": "bcit-ci/CodeIgniter",
+   "build_id": 507107253,
+   "truth_repeat": false,
+   "predicted_seen": true,
+   "memories_recalled": 65,
+   "judge": "decision model"
+  },
+  {
+   "step": 23,
+   "repo": "bcit-ci/CodeIgniter",
+   "build_id": 507195141,
+   "truth_repeat": true,
+   "predicted_seen": true,
+   "memories_recalled": 67,
+   "judge": "decision model"
+  },
+  {
+   "step": 24,
+   "repo": "bcit-ci/CodeIgniter",
+   "build_id": 507199842,
+   "truth_repeat": true,
+   "predicted_seen": true,
+   "memories_recalled": 73,
+   "judge": "decision model"
+  },
+  {
+   "step": 25,
+   "repo": "SwiftyJSON/SwiftyJSON",
+   "build_id": 512286699,
+   "truth_repeat": false,
+   "predicted_seen": true,
+   "memories_recalled": 77,
+   "judge": "decision model"
+  },
+  {
+   "step": 26,
+   "repo": "bcit-ci/CodeIgniter",
+   "build_id": 514356719,
+   "truth_repeat": true,
+   "predicted_seen": true,
+   "memories_recalled": 76,
+   "judge": "decision model"
+  },
+  {
+   "step": 27,
+   "repo": "bcit-ci/CodeIgniter",
+   "build_id": 523143840,
+   "truth_repeat": true,
+   "predicted_seen": true,
+   "memories_recalled": 77,
+   "judge": "decision model"
+  },
+  {
+   "step": 28,
+   "repo": "bcit-ci/CodeIgniter",
+   "build_id": 523684642,
+   "truth_repeat": true,
+   "predicted_seen": true,
+   "memories_recalled": 78,
+   "judge": "decision model"
+  },
+  {
+   "step": 29,
+   "repo": "BurntSushi/ripgrep",
+   "build_id": 524197508,
+   "truth_repeat": false,
+   "predicted_seen": false,
+   "memories_recalled": 81,
+   "judge": "decision model"
+  },
+  {
+   "step": 30,
+   "repo": "BurntSushi/ripgrep",
+   "build_id": 524343295,
+   "truth_repeat": true,
+   "predicted_seen": true,
+   "memories_recalled": 82,
+   "judge": "decision model"
+  },
+  {
+   "step": 31,
+   "repo": "BurntSushi/ripgrep",
+   "build_id": 524430085,
+   "truth_repeat": false,
+   "predicted_seen": true,
+   "memories_recalled": 82,
+   "judge": "decision model"
+  },
+  {
+   "step": 32,
+   "repo": "BurntSushi/ripgrep",
+   "build_id": 524433448,
+   "truth_repeat": true,
+   "predicted_seen": true,
+   "memories_recalled": 84,
+   "judge": "decision model"
+  },
+  {
+   "step": 33,
+   "repo": "BurntSushi/ripgrep",
+   "build_id": 524435666,
+   "truth_repeat": false,
+   "predicted_seen": true,
+   "memories_recalled": 81,
+   "judge": "decision model"
+  },
+  {
+   "step": 34,
+   "repo": "BurntSushi/ripgrep",
+   "build_id": 524438701,
+   "truth_repeat": true,
+   "predicted_seen": true,
+   "memories_recalled": 87,
+   "judge": "decision model"
+  },
+  {
+   "step": 35,
+   "repo": "BurntSushi/ripgrep",
+   "build_id": 524440676,
+   "truth_repeat": true,
+   "predicted_seen": true,
+   "memories_recalled": 81,
+   "judge": "decision model"
+  },
+  {
+   "step": 36,
+   "repo": "BurntSushi/ripgrep",
+   "build_id": 524443210,
+   "truth_repeat": true,
+   "predicted_seen": true,
+   "memories_recalled": 83,
+   "judge": "decision model"
+  },
+  {
+   "step": 37,
+   "repo": "BurntSushi/ripgrep",
+   "build_id": 524445021,
+   "truth_repeat": true,
+   "predicted_seen": true,
+   "memories_recalled": 83,
+   "judge": "decision model"
+  },
+  {
+   "step": 38,
+   "repo": "BurntSushi/ripgrep",
+   "build_id": 524447299,
+   "truth_repeat": false,
+   "predicted_seen": true,
+   "memories_recalled": 77,
+   "judge": "decision model"
+  },
+  {
+   "step": 39,
+   "repo": "bcit-ci/CodeIgniter",
+   "build_id": 532942148,
+   "truth_repeat": false,
+   "predicted_seen": true,
+   "memories_recalled": 74,
+   "judge": "decision model"
+  },
+  {
+   "step": 40,
+   "repo": "NancyFx/Nancy",
+   "build_id": 533080176,
+   "truth_repeat": true,
+   "predicted_seen": true,
+   "memories_recalled": 74,
+   "judge": "decision model"
+  }
+ ]
+}
