@@ -1,0 +1,72 @@
+name: CI with PipelineMind memory
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  pull-requests: write   # lets PipelineMind comment on PRs
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    env:
+      HINDSIGHT_BASE_URL: ${{ secrets.HINDSIGHT_BASE_URL }}
+      HINDSIGHT_API_KEY: ${{ secrets.HINDSIGHT_API_KEY }}
+      HINDSIGHT_INFERENCE_API_KEY: ${{ secrets.HINDSIGHT_INFERENCE_API_KEY }}
+      GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+      PIPELINEMIND_BANK_ID: pipelinemind-shopflow
+    steps:
+      - name: Check out code (full history, for the diff)
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      # 1) Before testing: review the PR against everything the pipeline remembers
+      - name: PipelineMind risk review
+        if: github.event_name == 'pull_request'
+        continue-on-error: true
+        run: python -m pipelinemind.cli review --base "origin/${{ github.base_ref }}" --out review.md
+
+      - name: Post risk review on the PR
+        if: github.event_name == 'pull_request' && hashFiles('review.md') != ''
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh pr comment ${{ github.event.pull_request.number }} --body-file review.md
+
+      # 2) The normal CI tests
+      - name: Run tests
+        id: tests
+        run: |
+          set -o pipefail
+          python -m pytest -q 2>&1 | tee test.log
+
+      # 3) Always: remember how this run ended (and triage it if it failed)
+      - name: PipelineMind remembers this run
+        if: always()
+        continue-on-error: true
+        run: >
+          python -m pipelinemind.cli record
+          --status "${{ steps.tests.outcome }}"
+          --log test.log
+          --base "${{ github.event_name == 'pull_request' && format('origin/{0}', github.base_ref) || '' }}"
+          --triage-out triage.md
+
+      - name: Post failure triage on the PR
+        if: failure() && github.event_name == 'pull_request' && hashFiles('triage.md') != ''
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh pr comment ${{ github.event.pull_request.number }} --body-file triage.md
