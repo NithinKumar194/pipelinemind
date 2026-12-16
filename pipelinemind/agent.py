@@ -141,6 +141,31 @@ def _numbered(memories: list[MemoryItem]) -> str:
                      for i, m in enumerate(memories, 1)) or "(no team history available)"
 
 
+OWN_TAGS = {"review", "triage"}
+
+
+def split_evidence(memories: list[MemoryItem]) -> tuple[list[MemoryItem], list[MemoryItem]]:
+    """Separate real history (evidence) from PipelineMind's own earlier verdicts (opinions).
+
+    The agent's past reviews are kept as experience, but they must never be cited as
+    proof: otherwise the agent would just repeat its own earlier answer.
+    """
+    evidence, own = [], []
+    for m in memories:
+        mine = (bool(OWN_TAGS & set(m.tags)) or "pipelinemind" in m.text.lower()
+                or "pipelinemind agent" in m.context.lower())
+        (own if mine else evidence).append(m)
+    return evidence, own
+
+
+def _opinions(own: list[MemoryItem]) -> str:
+    if not own:
+        return ""
+    lines = "\n".join(f"- {m.text[:300]}" for m in own[:5])
+    return ("\n\nYOUR OWN EARLIER VERDICTS (opinions, NOT evidence: never cite them, judge "
+            f"only from the numbered memories above):\n{lines}")
+
+
 def _cited(items, memories: list[MemoryItem]) -> list[Cited]:
     out = []
     for c in items or []:
@@ -231,12 +256,13 @@ class PipelineAgent:
             query = (f"Past CI failures, deployment incidents and team rules for changes like: "
                      f"{change.title}. Files: {', '.join(change.files[:20])}")
             memories = self.memory.recall(query, budget="mid")
+        memories, own = split_evidence(memories)
         change_text = (f"PULL REQUEST: {change.title}\n"
                        f"DESCRIPTION: {change.description[:1500] or '(none)'}\n"
                        f"CHANGED FILES: {', '.join(change.files[:50]) or '(unknown)'}\n"
                        f"DIFF EXCERPT:\n{change.diff[:4000] or '(not provided)'}")
         decision = self._decide_risk(change_text, memories)
-        prompt = f"{change_text}\n\nMEMORIES:\n{_numbered(memories)}"
+        prompt = f"{change_text}\n\nMEMORIES:\n{_numbered(memories)}{_opinions(own)}"
         if decision:
             prompt += (f"\n\nThe decision model rated the risk {decision.choice} "
                        f"(probability {decision.confidence:.2f}). Use this risk level and "
@@ -274,9 +300,11 @@ class PipelineAgent:
                 f"Past CI failures with this error and how they were fixed: {log_excerpt[-1500:]}",
                 budget="mid",
             )
+        memories, own = split_evidence(memories)
         match = self._decide_match(log_excerpt, memories)
         prompt = (f"CHANGED FILES: {', '.join(files[:40]) or '(unknown)'}\n"
-                  f"LOG EXCERPT:\n{log_excerpt[-5000:]}\n\nMEMORIES:\n{_numbered(memories)}")
+                  f"LOG EXCERPT:\n{log_excerpt[-5000:]}\n\nMEMORIES:\n{_numbered(memories)}"
+                  f"{_opinions(own)}")
         if match and match.choice != "none":
             prompt += (f"\n\nThe decision model says memory [{match.choice[1:]}] is the same "
                        f"failure (probability {match.confidence:.2f}). Reuse its fix if it fits.")

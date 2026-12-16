@@ -43,6 +43,8 @@ class MemoryItem:
     text: str
     type: str = "memory"
     when: str | None = None
+    tags: list[str] = field(default_factory=list)
+    context: str = ""
 
 
 @dataclass
@@ -114,7 +116,9 @@ class HindsightMemory:
         for r in res.results or []:
             when = getattr(r, "occurred_start", None) or getattr(r, "mentioned_at", None)
             items.append(MemoryItem(text=r.text, type=getattr(r, "type", None) or "memory",
-                                    when=str(when)[:10] if when else None))
+                                    when=str(when)[:10] if when else None,
+                                    tags=list(getattr(r, "tags", None) or []),
+                                    context=str(getattr(r, "context", None) or "")))
         return items
 
     def reflect(self, query, context=None, budget="mid"):
@@ -191,8 +195,8 @@ class LocalMemory:
                 scored.append((score, it))
         scored.sort(key=lambda s: -s[0])
         top = scored[: {"low": 4, "mid": 8, "high": 15}.get(budget, 8)]
-        return [MemoryItem(text=it["text"], type=it["context"], when=it["when"][:10])
-                for _, it in top]
+        return [MemoryItem(text=it["text"], type=it["context"], when=it["when"][:10],
+                           tags=list(it["tags"]), context=it["context"]) for _, it in top]
 
     def reflect(self, query, context=None, budget="mid"):
         hits = self.recall(query, budget=budget)
